@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en" class="light-mode">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="EDG (Engineering Design Group) is a multidisciplinary engineering services company providing BIM Solutions, Engineering Design, Technical Office Support, and Digital Construction.">
+    <title>EDG | Engineering Design Group</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans (EN) & Cairo (AR) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Theme Bootstrap to prevent flashing -->
+    <script>
+        (function () {
+            var savedTheme = localStorage.getItem('theme');
+            var preferDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            var theme = savedTheme || (preferDark ? 'dark' : 'light');
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark-mode');
+                document.documentElement.classList.remove('light-mode');
+            } else {
+                document.documentElement.classList.add('light-mode');
+                document.documentElement.classList.remove('dark-mode');
+            }
+        })();
+    </script>
+</head>
+<body>
+
+    <!-- ==========================================
+         PRELOADER
+         ========================================== -->
+    <div class="preloader" id="preloader">
+        <svg class="pl-grid-svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+            <line class="pl-hline" x1="0" y1="225" x2="1440" y2="225"/>
+            <line class="pl-hline" x1="0" y1="450" x2="1440" y2="450"/>
+            <line class="pl-hline" x1="0" y1="675" x2="1440" y2="675"/>
+            <line class="pl-vline" x1="180"  y1="0" x2="180"  y2="900"/>
+            <line class="pl-vline" x1="360"  y1="0" x2="360"  y2="900"/>
+            <line class="pl-vline" x1="720"  y1="0" x2="720"  y2="900"/>
+            <line class="pl-vline" x1="1080" y1="0" x2="1080" y2="900"/>
+        </svg>
+
+        <div class="pl-center">
+            <!-- Static logo image -->
+            <img src="images/logo.png" alt="EDG Logo" class="pl-logo-img">
+            <div class="pl-divider"></div>
+            <div class="pl-tagline" data-t="loader_tagline">Engineering Design Group</div>
+        </div>
+
+        <div class="pl-counter" id="loaderCount">0%</div>
+        <div class="pl-bar"><div class="pl-bar-fill" id="loaderBar"></div></div>
+
+        <div class="pl-panel pl-panel--top"></div>
+        <div class="pl-panel pl-panel--bottom"></div>
+    </div>
+
+    <!-- ==========================================
+         NAVBAR / HEADER
+         ========================================== -->
+    <header id="navbar">
+        <!-- Mobile Hamburger Button - always present -->
+        <button class="hamburger hover-target" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false">
+            <span class="h-line h-top"></span>
+            <span class="h-line h-mid"></span>
+            <span class="h-line h-bot"></span>
+        </button>
+
+        <!-- Logo -->
+        <a href="#" class="nav-logo hover-target">
+            <img src="images/logo.png" alt="EDG Logo" class="logo-img">
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <ul class="nav-links">
+            <li><a href="#hero" class="hover-target active" data-t="nav_home">Home</a></li>
+            <li><a href="#about" class="hover-target" data-t="nav_about">About</a></li>
+            <li><a href="#services" class="hover-target" data-t="nav_services">Services</a></li>
+            <li><a href="#projects" class="hover-target" data-t="nav_projects">Projects</a></li>
+            <li><a href="#contact" class="hover-target" data-t="nav_contact">Contact</a></li>
+        </ul>
+
+        <!-- Right Side Controls & CTA -->
+        <div class="nav-actions">
+            <!-- Light/Dark Mode Switcher -->
+            <button class="mode-toggle hover-target" id="modeBtn" aria-label="Toggle Theme">
+                <svg class="mode-icon mode-icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+                <svg class="mode-icon mode-icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+            </button>
+
+            <!-- Contact CTA -->
+            <a href="#contact" class="nav-cta hover-target" data-t="nav_cta">Get Quote</a>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Menu Drawer -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <div class="mm-header">
+            <a href="#" class="mm-logo hover-target">
+                <img src="images/logo.png" alt="EDG Logo" class="mm-logo-img">
+            </a>
+            <button class="mm-close" id="mmCloseBtn" aria-label="Close menu">
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        <nav class="mm-body">
+            <a href="#hero" class="mm-link hover-target" data-t="nav_home">Home</a>
+            <a href="#about" class="mm-link hover-target" data-t="nav_about">About</a>
+            <a href="#services" class="mm-link hover-target" data-t="nav_services">Services</a>
+            <a href="#projects" class="mm-link hover-target" data-t="nav_projects">Projects</a>
+            <a href="#contact" class="mm-link hover-target" data-t="nav_contact">Contact</a>
+        </nav>
+        <div class="mm-footer">
+            <div class="mm-socials">
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+            </div>
+            <span class="mm-copy">© 2026 EDG. All Rights Reserved.</span>
+        </div>
+    </div>
+    <div class="mm-overlay" id="mmOverlay"></div>
+
+    <!-- ==========================================
+         HERO SECTION (SLIDER)
+         ========================================== -->
+    <section class="slider-container" id="hero">
+        <!-- Slide 1 (BIM Solutions) -->
+        <div class="slide active">
+            <div class="image-wrapper">
+                <img src="images/hero-bim.jpg" alt="BIM Solutions EDG" class="slide-bg">
+            </div>
+            <div class="content-wrapper">
+                <div class="text-mask">
+                    <span class="hero-subtitle" data-t="slide1_subtitle">Virtual Construction</span>
+                </div>
+                <div class="text-mask">
+                    <h1 class="hero-title" data-t="slide1_title">BIM Solutions</h1>
+                </div>
+                <div class="text-mask">
+                    <p class="hero-desc" data-t="slide1_desc">Optimized building information modeling with precise coordination to streamline structure design and construction workflows.</p>
+                </div>
+                <a href="#services" class="btn-magnetic hover-target">
+                    <span data-t="slide_cta">Explore Solutions</span>
+                    <i class="fa-solid fa-arrow-right arrow-icon"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Slide 2 (Engineering Design) -->
+        <div class="slide">
+            <div class="image-wrapper">
+                <img src="images/hero-design.jpg" alt="Engineering Design EDG" class="slide-bg">
+            </div>
+            <div class="content-wrapper">
+                <div class="text-mask">
+                    <span class="hero-subtitle" data-t="slide2_subtitle">Concept to Reality</span>
+                </div>
+                <div class="text-mask">
+                    <h1 class="hero-title" data-t="slide2_title">Engineering Design</h1>
+                </div>
+                <div class="text-mask">
+                    <p class="hero-desc" data-t="slide2_desc">Multidisciplinary design engineering providing coordinated, sustainable, and highly efficient project structures.</p>
+                </div>
+                <a href="#services" class="btn-magnetic hover-target">
+                    <span data-t="slide_cta">Explore Solutions</span>
+                    <i class="fa-solid fa-arrow-right arrow-icon"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Slide 3 (Digital Construction) -->
+        <div class="slide">
+            <div class="image-wrapper">
+                <img src="images/hero-digital.jpg" alt="Digital Construction EDG" class="slide-bg">
+            </div>
+            <div class="content-wrapper">
+                <div class="text-mask">
+                    <span class="hero-subtitle" data-t="slide3_subtitle">Next-gen Management</span>
+                </div>
+                <div class="text-mask">
+                    <h1 class="hero-title" data-t="slide3_title">Digital Construction</h1>
+                </div>
+                <div class="text-mask">
+                    <p class="hero-desc" data-t="slide3_desc">Integrating data workflows and project management technologies to deliver projects ahead of schedule and within budget.</p>
+                </div>
+                <a href="#services" class="btn-magnetic hover-target">
+                    <span data-t="slide_cta">Explore Solutions</span>
+                    <i class="fa-solid fa-arrow-right arrow-icon"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Navigation Slider Controls -->
+        <div class="slider-footer">
+            <!-- Counter indicators -->
+            <div class="slide-counter">
+                <span class="current" id="currentSlide">01</span>
+                <span class="sep">/</span>
+                <span class="total">03</span>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="hero-scroll-hint">
+                <span data-t="hero_scroll">Scroll Down</span>
+                <div class="hero-scroll-line"></div>
+            </div>
+
+            <!-- Arrows -->
+            <div class="nav-arrows">
+                <button class="arrow hover-target" id="prevSlideBtn" aria-label="Previous Slide">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button class="arrow hover-target" id="nextSlideBtn" aria-label="Next Slide">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Pagination dots -->
+        <div class="slide-dots" id="slideDots">
+            <span class="dot active" data-slide="0"></span>
+            <span class="dot" data-slide="1"></span>
+            <span class="dot" data-slide="2"></span>
+        </div>
+
+        <!-- Auto slide progress bar -->
+        <div class="progress-container">
+            <div class="progress-bar" id="slideProgress"></div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         ABOUT SECTION
+         ========================================== -->
+    <section class="about-section" id="about">
+        <div class="about-grid">
+            <!-- Left Side: Interactive Glass Image Showcase -->
+            <div class="about-image-box reveal-element">
+                <!-- Overlay details simulating modern technical UI -->
+                <div class="tech-spec-box">
+                    <div class="spec-line"><span class="spec-dot"></span> <span>BIM Level 2 Coordinated</span></div>
+                    <div class="spec-line"><span class="spec-dot"></span> <span>Digital Construction VDC</span></div>
+                </div>
+                <!-- Grayscale-hover visual background -->
+                <div class="about-img-wrap">
+                    <img src="images/hero-design.jpg" alt="EDG Design Office" class="about-img">
+                </div>
+                <!-- Established Year Badge -->
+                <div class="est-badge">
+                    <span data-t="about_est">ESTABLISHED IN</span>
+                    <div class="est-year">2026</div>
+                </div>
+            </div>
+
+            <!-- Right Side: Narrative Copy -->
+            <div class="about-info-box">
+                <div class="section-subtitle reveal-element" data-t="about_section_title">Who We Are</div>
+                <h2 class="section-title reveal-element">
+                    <span data-t="about_main_title_1">We Optimize Project</span>
+                    <span class="outline-text" data-t="about_main_title_2">Delivery Digitally</span>
+                </h2>
+                <p class="about-desc reveal-element" data-t="about_description">
+                    EDG (Engineering Design Group) is a multidisciplinary engineering services company providing BIM Solutions, Engineering Design, Technical Office Support, Shop Drawings, Project Management, and Digital Construction Services. We help clients optimize project delivery through innovative engineering practices, advanced BIM workflows, and high-quality technical solutions. Our goal is to deliver efficient, coordinated, and cost-effective projects from concept to completion.
+                </p>
+                <div class="stats-grid">
+                    <div class="stat-item reveal-element">
+                        <h3 class="count-up" data-target="150">0</h3>
+                        <p data-t="stat_projects">Projects Delivered</p>
+                    </div>
+                    <div class="stat-item reveal-element">
+                        <h3 class="count-up" data-target="45">0</h3>
+                        <p data-t="stat_clients">Active Clients</p>
+                    </div>
+                    <div class="stat-item reveal-element">
+                        <h3 class="count-up" data-target="99">0</h3>
+                        <p data-t="stat_accuracy">BIM Accuracy %</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SERVICES SECTION
+         ========================================== -->
+    <section class="services-section" id="services">
+        <div class="container">
+            <div class="services-header">
+                <div class="section-subtitle reveal-element" data-t="services_section_title">Expertise</div>
+                <h2 class="section-title reveal-element">
+                    <span data-t="services_main_title_1">Our Multidisciplinary</span>
+                    <span class="outline-text" data-t="services_main_title_2">Services Range</span>
+                </h2>
+            </div>
+
+            <!-- Card Grid -->
+            <div class="services-grid">
+                <!-- Card 1: BIM Solutions -->
+                <div class="service-card reveal-element hover-target">
+                    <div class="card-glow"></div>
+                    <div class="card-top">
+                        <span class="card-num">01</span>
+                        <div class="card-icon"><i class="fa-solid fa-cubes-stacked"></i></div>
+                    </div>
+                    <h3 class="card-title" data-t="service1_title">BIM Solutions</h3>
+                    <p class="card-desc" data-t="service1_desc">Comprehensive 3D modeling, clash detection, coordination, and parametric modeling. We construct models representing structural and MEP designs before breaking ground.</p>
+                </div>
+
+                <!-- Card 2: Engineering Design -->
+                <div class="service-card reveal-element hover-target">
+                    <div class="card-glow"></div>
+                    <div class="card-top">
+                        <span class="card-num">02</span>
+                        <div class="card-icon"><i class="fa-solid fa-compass-drafting"></i></div>
+                    </div>
+                    <h3 class="card-title" data-t="service2_title">Engineering Design</h3>
+                    <p class="card-desc" data-t="service2_desc">Conceptual and detailed architectural, structural, and mechanical designs designed by expert engineers utilizing high standard structural calculations.</p>
+                </div>
+
+                <!-- Card 3: Technical Office Support -->
+                <div class="service-card reveal-element hover-target">
+                    <div class="card-glow"></div>
+                    <div class="card-top">
+                        <span class="card-num">03</span>
+                        <div class="card-icon"><i class="fa-solid fa-file-invoice"></i></div>
+                    </div>
+                    <h3 class="card-title" data-t="service3_title">Technical Office Support</h3>
+                    <p class="card-desc" data-t="service3_desc">Assisting site management with cost estimation, bill of quantities (BOQ), material submittals, and rigorous engineering compliance reports.</p>
+                </div>
+
+                <!-- Card 4: Shop Drawings -->
+                <div class="service-card reveal-element hover-target">
+                    <div class="card-glow"></div>
+                    <div class="card-top">
+                        <span class="card-num">04</span>
+                        <div class="card-icon"><i class="fa-solid fa-pen-ruler"></i></div>
+                    </div>
+                    <h3 class="card-title" data-t="service4_title">Shop Drawings</h3>
+                    <p class="card-desc" data-t="service4_desc">Highly detailed fabrication, concrete reinforcement, and MEP installation layout drawings generated directly from verified spatial models.</p>
+                </div>
+
+                <!-- Card 5: Project Management -->
+                <div class="service-card reveal-element hover-target">
+                    <div class="card-glow"></div>
+                    <div class="card-top">
+                        <span class="card-num">05</span>
+                        <div class="card-icon"><i class="fa-solid fa-list-check"></i></div>
+                    </div>
+                    <h3 class="card-title" data-t="service5_title">Project Management</h3>
+                    <p class="card-desc" data-t="service5_desc">Professional scheduling (4D), cost monitoring (5D), risk management, and rigorous quality assurance across all engineering phases.</p>
+                </div>
+
+                <!-- Card 6: Digital Construction Services -->
+                <div class="service-card reveal-element hover-target">
+                    <div class="card-glow"></div>
+                    <div class="card-top">
+                        <span class="card-num">06</span>
+                        <div class="card-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    </div>
+                    <h3 class="card-title" data-t="service6_title">Digital Construction</h3>
+                    <p class="card-desc" data-t="service6_desc">Integrating VR/AR simulations, cloud workflows, dynamic databases, and digital twin handovers for next-gen asset operation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         PORTFOLIO / PROJECTS SECTION
+         ========================================== -->
+    <section class="projects-section" id="projects">
+        <div class="container">
+            <div class="projects-header">
+                <div class="section-subtitle reveal-element" data-t="portfolio_section_title">Portfolio</div>
+                <h2 class="section-title reveal-element">
+                    <span data-t="portfolio_main_title_1">Featured Engineering</span>
+                    <span class="outline-text" data-t="portfolio_main_title_2">Achievements</span>
+                </h2>
+            </div>
+
+            <!-- Portfolio Grid -->
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-card reveal-element hover-target">
+                    <div class="project-img-box">
+                        <img src="images/hero-bim.jpg" alt="Commercial Complex BIM" class="project-image">
+                    </div>
+                    <div class="project-info">
+                        <span class="project-cat" data-t="project1_cat">BIM Coordination</span>
+                        <h4 class="project-name" data-t="project1_name">The Horizon Business Center</h4>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card reveal-element hover-target">
+                    <div class="project-img-box">
+                        <img src="images/hero-design.jpg" alt="Structural Design" class="project-image">
+                    </div>
+                    <div class="project-info">
+                        <span class="project-cat" data-t="project2_cat">Structural Engineering</span>
+                        <h4 class="project-name" data-t="project2_name">Silverline Residential Towers</h4>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card reveal-element hover-target">
+                    <div class="project-img-box">
+                        <img src="images/hero-digital.jpg" alt="Digital Construction" class="project-image">
+                    </div>
+                    <div class="project-info">
+                        <span class="project-cat" data-t="project3_cat">Project Management</span>
+                        <h4 class="project-name" data-t="project3_name">Metropolitan Smart Mall</h4>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card reveal-element hover-target">
+                    <div class="project-img-box">
+                        <img src="images/hero-design.jpg" alt="Concrete Shop Drawings" class="project-image">
+                    </div>
+                    <div class="project-info">
+                        <span class="project-cat" data-t="project4_cat">Shop Drawings</span>
+                        <h4 class="project-name" data-t="project4_name">Skyline Office Park</h4>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="project-card reveal-element hover-target">
+                    <div class="project-img-box">
+                        <img src="images/hero-bim.jpg" alt="MEP Coordination" class="project-image">
+                    </div>
+                    <div class="project-info">
+                        <span class="project-cat" data-t="project5_cat">MEP Coordination</span>
+                        <h4 class="project-name" data-t="project5_name">Capital Medical City</h4>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="project-card reveal-element hover-target">
+                    <div class="project-img-box">
+                        <img src="images/hero-digital.jpg" alt="Digital Twin Handovers" class="project-image">
+                    </div>
+                    <div class="project-info">
+                        <span class="project-cat" data-t="project6_cat">Digital Construction</span>
+                        <h4 class="project-name" data-t="project6_name">Grand Opera House VDC</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         CONTACT SECTION
+         ========================================== -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Left Side: Contact Information Cards -->
+                <div class="contact-info-panel reveal-element">
+                    <div class="section-subtitle" data-t="contact_section_title">Connect</div>
+                    <h2 class="section-title">
+                        <span data-t="contact_main_title_1">Start Your Next</span>
+                        <span class="outline-text" data-t="contact_main_title_2">Project With Us</span>
+                    </h2>
+                    <p class="contact-lead-text" data-t="contact_lead">We are ready to support your project engineering, coordination, and management demands.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-detail-item">
+                            <div class="cd-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                            <div class="cd-content">
+                                <span class="cd-title" data-t="c_address_label">Head Office</span>
+                                <span class="cd-value" data-t="c_address_val">Alexandria, Egypt</span>
+                            </div>
+                        </div>
+                        <div class="contact-detail-item">
+                            <div class="cd-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
+                            <div class="cd-content">
+                                <span class="cd-title" data-t="c_email_label">Email Contact</span>
+                                <span class="cd-value">info@edg-eng.com</span>
+                            </div>
+                        </div>
+                        <div class="contact-detail-item">
+                            <div class="cd-icon"><i class="fa-solid fa-phone-volume"></i></div>
+                            <div class="cd-content">
+                                <span class="cd-title" data-t="c_phone_label">Telephone</span>
+                                <span class="cd-value" data-t="c_phone_val">+20 128 755 9328</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side: Premium Glass Form -->
+                <div class="contact-form-panel reveal-element">
+                    <form class="glass-form" id="contactForm" onsubmit="event.preventDefault(); alert('Message sent successfully!');">
+                        <div class="form-group">
+                            <label for="name" class="form-label" data-t="form_name">Full Name</label>
+                            <input type="text" id="name" class="form-input" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="email" class="form-label" data-t="form_email">Email Address</label>
+                            <input type="email" id="email" class="form-input" required placeholder="john@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="message" class="form-label" data-t="form_message">Project Details</label>
+                            <textarea id="message" class="form-textarea" rows="4" required placeholder="Outline your project scope here..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-magnetic hover-target form-submit-btn">
+                            <span data-t="form_submit">Send Inquiry</span>
+                            <i class="fa-solid fa-paper-plane send-icon"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         FOOTER
+         ========================================== -->
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <a href="#" class="footer-logo">
+                    <img src="images/logo.png" alt="EDG Logo" class="footer-logo-img">
+                </a>
+                <ul class="footer-links">
+                    <li><a href="#hero" class="hover-target" data-t="nav_home">Home</a></li>
+                    <li><a href="#about" class="hover-target" data-t="nav_about">About</a></li>
+                    <li><a href="#services" class="hover-target" data-t="nav_services">Services</a></li>
+                    <li><a href="#projects" class="hover-target" data-t="nav_projects">Projects</a></li>
+                    <li><a href="#contact" class="hover-target" data-t="nav_contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-bottom">
+                <span class="copyright" data-t="copyright_text">© 2026 EDG (Engineering Design Group). All rights reserved.</span>
+                <div class="footer-socials">
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Smooth Scrolling Engine - Lenis -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.29/dist/lenis.min.js"></script>
+    
+    <!-- Application Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
